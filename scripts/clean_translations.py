@@ -1,4 +1,4 @@
-"""Remove clear NLLB decoding failures from a translated JSONL file."""
+"""Remove clear machine-translation decoding failures from a translated JSONL file."""
 
 from __future__ import annotations
 
@@ -7,10 +7,11 @@ import json
 from pathlib import Path
 
 
-# These records contain repeated punctuation/characters instead of usable output.
+# These records contain repeated punctuation/characters instead of usable output
+# in at least one of the Meta NLLB or OPUS-MT translation files.
 # Ordinary imperfect translations are retained because translation quality is not
 # the exclusion criterion for the consistency experiment.
-ERRONEOUS_ROW_INDICES = {473, 2318, 2585, 3955, 5386}
+ERRONEOUS_ROW_INDICES = {473, 529, 794, 1029, 2318, 2585, 2999, 3955, 5386}
 
 
 def main() -> None:

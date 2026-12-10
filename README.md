@@ -11,8 +11,9 @@ The workflow is split into two scripts:
 1. `scripts/translate_comments.py` samples the data and performs only the
    local Meta NLLB-200 translations. It writes aligned records to
    `results/translations.jsonl`.
-2. `scripts/clean_translations.py` removes only documented, obvious NLLB
-   decoding failures. The current cleaned file contains 395 records.
+2. `scripts/clean_translations.py` removes only documented, obvious machine
+   translation decoding failures. The current cleaned files contain 391
+   records with identical sample indices.
 3. `scripts/run_experiment.py` reads that file, runs classification, and writes
    predictions and metrics.
 
@@ -30,8 +31,11 @@ Together, they implement the proposed methodology:
 - It reports mean Jaccard similarity, exact label-set agreement, and the count
   and rate of cases where both predicted sets are empty. Empty-vs-empty is
   defined as Jaccard 1.0.
+- It classifies all English texts first, then classifies their aligned Spanish
+  and Chinese translations. Spanish and Chinese predictions are compared only
+  with the corresponding English prediction sets—not with the dataset labels.
 - It saves up to 15 disagreement examples for qualitative inspection in
-  `results/summary.json`.
+  `results/summary_meta.json` and `results/summary_opus_mt.json`.
 
 The metrics describe prediction consistency only. They do not establish that
 the translation preserves the author's emotion or that any predicted label is
@@ -46,20 +50,41 @@ pip install -r requirements.txt
 python scripts/translate_comments.py
 python scripts/clean_translations.py
 python scripts/run_experiment.py
+python scripts/evaluate_english.py
 ```
 
+To generate an alternative translation file with OPUS-MT, use the same
+cleaned English sample and run:
+
+```text
+python scripts/translate_comments_opus_mt.py
+python scripts/run_experiment.py
+```
+
+This uses `Helsinki-NLP/opus-mt-en-es` and
+`Helsinki-NLP/opus-mt-en-zh` (with the `cmn_Hans` target token for Chinese).
+`run_experiment.py` evaluates both translation files in one run and writes
+`predictions_meta.jsonl`/`summary_meta.json` and
+`predictions_opus_mt.jsonl`/`summary_opus_mt.json` separately.
+
 Useful options include `--sample-size`, `--seed`, `--model`, `--batch-size`,
-`--output`, `--input`, and `--output-dir`. The translation stage can be run
-once and the experiment stage rerun with different model settings. Translation
+`--output`, `--meta-input`, `--opus-input`, and `--output-dir`. The translation
+stage can be run once and the experiment stage rerun with different model settings. Translation
 and model outputs can be large and may require substantial local memory or
 compute; generated `data/`, `results/`, and JSON artifacts are ignored by git.
 The translation script displays a console progress bar covering both target
 languages.
 
-The cleanup step removes row indices 473, 2318, 2585, 3955, and 5386 because
-their output was dominated by repeated punctuation or repeated characters.
-Other imperfect translations are retained so the consistency analysis is not
+The cleanup step removes row indices 473, 529, 794, 1029, 2318, 2585, 2999,
+3955, and 5386 from both translation files because at least one method produced
+output dominated by repeated punctuation or repeated characters. Other
+imperfect translations are retained so the consistency analysis is not
 manually filtered for translation quality.
+
+`evaluate_english.py` is a separate English-only baseline. It compares the
+English prediction sets in `results/predictions_meta.jsonl` with the original
+GoEmotions labels and writes `results/english_metrics.json`. Its results are
+not used in the Spanish/Chinese consistency metrics.
 
 ## Differences and limitations
 
