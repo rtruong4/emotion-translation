@@ -1,0 +1,6 @@
+datasets>=3.0
+huggingface-hub>=0.25
+torch>=2.2
+transformers>=4.45
+tqdm>=4.66
+
