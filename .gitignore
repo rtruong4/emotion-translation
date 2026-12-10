@@ -1,7 +1,13 @@
 __pycache__/
 .venv/
 data/
-results/
+results/*
+!results/summary_meta.json
+!results/summary_opus_mt.json
+!results/english_metrics.json
 *.jsonl
 *.json
+!results/summary_meta.json
+!results/summary_opus_mt.json
+!results/english_metrics.json
 

@@ -86,6 +86,10 @@ English prediction sets in `results/predictions_meta.jsonl` with the original
 GoEmotions labels and writes `results/english_metrics.json`. Its results are
 not used in the Spanish/Chinese consistency metrics.
 
+The published result files are `results/summary_meta.json`,
+`results/summary_opus_mt.json`, and `results/english_metrics.json`. Raw JSONL
+translations and predictions remain local and are excluded from Git.
+
 ## Differences and limitations
 
 The repository started with no implementation, data, dependency file, or
