@@ -1,11 +1,11 @@
 {
-  "n": 395,
-  "mean_jaccard": 0.5445147679324894,
-  "exact_label_set_agreement": 0.38734177215189874,
-  "micro_precision": 0.5427046263345195,
-  "micro_recall": 0.664488017429194,
-  "micro_f1": 0.5974534769833496,
-  "macro_f1": 0.4836758427236778,
+  "n": 391,
+  "mean_jaccard": 0.5436913895993181,
+  "exact_label_set_agreement": 0.38618925831202044,
+  "micro_precision": 0.5431654676258992,
+  "micro_recall": 0.6637362637362637,
+  "micro_f1": 0.5974282888229474,
+  "macro_f1": 0.48427605578535776,
   "gold_empty_count": 0,
   "predicted_empty_count": 14
 }
