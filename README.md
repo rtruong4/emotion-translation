@@ -53,7 +53,7 @@ python scripts/run_experiment.py
 python scripts/evaluate_english.py
 ```
 
-To generate an alternative translation file with OPUS-MT, use the same
+To generate the alternative translation file with OPUS-MT, use the same
 cleaned English sample and run:
 
 ```text
@@ -89,15 +89,3 @@ not used in the Spanish/Chinese consistency metrics.
 The published result files are `results/summary_meta.json`,
 `results/summary_opus_mt.json`, and `results/english_metrics.json`. Raw JSONL
 translations and predictions remain local and are excluded from Git.
-
-## Differences and limitations
-
-The repository started with no implementation, data, dependency file, or
-credentials, so the pipeline is new rather than a correction to an existing
-experiment. The code uses the dataset row index as the stable identifier
-because the downloaded test records do not need a newly generated ID. It does
-not fine-tune the classifier, evaluate classification accuracy, or perform
-statistical significance testing. NLLB-200 is a research translation model
-with a CC-BY-NC license; check that license is appropriate for the class
-project. The translation script truncates inputs and generated outputs at 512
-tokens, consistent with the model card's stated input limitation.
